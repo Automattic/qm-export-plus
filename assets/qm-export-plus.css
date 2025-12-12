@@ -283,3 +283,23 @@
 		color: #f0c930;
 	}
 }
+
+/* ============================================
+   Request Lifecycle Panel Styles
+   ============================================ */
+
+/* Expensive timing highlight */
+#qm-request_lifecycle .qm-expensive {
+	color: #996800;
+	font-weight: 600;
+}
+
+#query-monitor-main[data-theme="dark"] #qm-request_lifecycle .qm-expensive {
+	color: #f0c930;
+}
+
+@media (prefers-color-scheme: dark) {
+	#qm-request_lifecycle .qm-expensive {
+		color: #f0c930;
+	}
+}

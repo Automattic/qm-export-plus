@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: QM Export Plus
- * Description: Extends Query Monitor with export capabilities, query offset timing, and object cache stats panel.
+ * Description: Extends Query Monitor with export capabilities and additional debugging panels.
  * Version: 1.0.0
  * Author: Automattic
  * License: GPL v2 or later
@@ -28,6 +28,9 @@ function qmx_register_collectors( array $collectors, QueryMonitor $qm ) {
 	require_once QM_EXPORT_PLUS_DIR . 'classes/Collector/Object_Cache_Stats.php';
 	$collectors['object_cache_stats'] = new QMX_Collector_Object_Cache_Stats();
 
+	require_once QM_EXPORT_PLUS_DIR . 'classes/Collector/Request_Lifecycle.php';
+	$collectors['request_lifecycle'] = new QMX_Collector_Request_Lifecycle();
+
 	return $collectors;
 }
 
@@ -47,6 +50,13 @@ function qmx_register_output( array $output, QM_Collectors $collectors ) {
 	if ( $cache_stats_collector ) {
 		require_once QM_EXPORT_PLUS_DIR . 'classes/Output/Html/Object_Cache_Stats.php';
 		$output['object_cache_stats'] = new QMX_Output_Html_Object_Cache_Stats( $cache_stats_collector );
+	}
+
+	// Request Lifecycle output - shows timing of major WordPress hooks.
+	$lifecycle_collector = QM_Collectors::get( 'request_lifecycle' );
+	if ( $lifecycle_collector ) {
+		require_once QM_EXPORT_PLUS_DIR . 'classes/Output/Html/Request_Lifecycle.php';
+		$output['request_lifecycle'] = new QMX_Output_Html_Request_Lifecycle( $lifecycle_collector );
 	}
 
 	return $output;

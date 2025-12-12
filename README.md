@@ -15,6 +15,15 @@ Extends Query Monitor with export capabilities, query offset timing, and object 
 - Helps identify processing gaps between queries
 - Requires `SAVEQUERIES` to be enabled (Query Monitor enables this automatically)
 
+### Request Lifecycle Panel
+- Tracks timing of major WordPress hooks (single-execution only)
+- Shows when each hook fired relative to request start
+- Displays gap time between consecutive hooks
+- Helps identify which phase of the request is slow
+- Tracked hooks: `init`, `wp_loaded`, `wp`, `template_redirect`, `wp_head`, `wp_footer`, `shutdown`, and more
+- Includes WooCommerce hooks when active
+- Note: Early hooks like `muplugins_loaded` and `plugins_loaded` may be missed since the collector loads with Query Monitor
+
 ### Cache Backend Stats Panel
 - Displays object cache statistics from the cache backend
 - Shows cache hits, misses, and hit rate
