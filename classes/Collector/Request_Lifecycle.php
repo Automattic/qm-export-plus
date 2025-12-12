@@ -9,7 +9,7 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Collector for request lifecycle timing.
- * Tracks when major WordPress hooks fire relative to request start.
+ * Tracks when major WordPress hooks start and end relative to request start.
  */
 class QMX_Collector_Request_Lifecycle extends QM_Collector {
 
@@ -70,9 +70,10 @@ class QMX_Collector_Request_Lifecycle extends QM_Collector {
 
 		$this->request_start = $_SERVER['REQUEST_TIME_FLOAT'] ?? microtime( true );
 
-		// Hook into each lifecycle hook at the earliest possible priority.
+		// Hook into each lifecycle hook at earliest and latest priority to capture duration.
 		foreach ( self::$lifecycle_hooks as $hook ) {
-			add_action( $hook, array( $this, 'record_hook' ), PHP_INT_MIN );
+			add_action( $hook, array( $this, 'record_hook_start' ), PHP_INT_MIN );
+			add_action( $hook, array( $this, 'record_hook_end' ), PHP_INT_MAX );
 		}
 	}
 
@@ -86,16 +87,32 @@ class QMX_Collector_Request_Lifecycle extends QM_Collector {
 	}
 
 	/**
-	 * Record when a hook fires.
+	 * Record when a hook starts.
 	 *
 	 * @return void
 	 */
-	public function record_hook() {
+	public function record_hook_start() {
 		$hook = current_filter();
+		$key  = $hook . ':start';
 
 		// Only record first occurrence.
-		if ( ! isset( $this->timestamps[ $hook ] ) ) {
-			$this->timestamps[ $hook ] = microtime( true );
+		if ( ! isset( $this->timestamps[ $key ] ) ) {
+			$this->timestamps[ $key ] = microtime( true );
+		}
+	}
+
+	/**
+	 * Record when a hook ends.
+	 *
+	 * @return void
+	 */
+	public function record_hook_end() {
+		$hook = current_filter();
+		$key  = $hook . ':end';
+
+		// Only record first occurrence.
+		if ( ! isset( $this->timestamps[ $key ] ) ) {
+			$this->timestamps[ $key ] = microtime( true );
 		}
 	}
 
@@ -119,25 +136,37 @@ class QMX_Collector_Request_Lifecycle extends QM_Collector {
 		// Sort by timestamp to get actual execution order.
 		asort( $timestamps );
 
-		$previous_time = $request_start;
-		$previous_hook = 'request_start';
-		$timeline      = array();
+		$previous_time      = $request_start;
+		$previous_hook      = 'request_start';
+		$previous_offset_ms = 0;
+		$timeline           = array();
 
-		foreach ( $timestamps as $hook => $timestamp ) {
+		foreach ( $timestamps as $key => $timestamp ) {
 			$offset   = $timestamp - $request_start;
 			$duration = $timestamp - $previous_time;
 
+			// Parse the key to get hook name and type (start/end).
+			$parts = explode( ':', $key );
+			$hook  = $parts[0];
+			$type  = $parts[1] ?? 'start';
+
+			$offset_ms = round( $offset * 1000, 2 );
+
 			$timeline[] = array(
-				'hook'          => $hook,
-				'offset'        => $offset,
-				'offset_ms'     => round( $offset * 1000, 2 ),
-				'gap_from_prev' => $duration,
-				'gap_ms'        => round( $duration * 1000, 2 ),
-				'previous_hook' => $previous_hook,
+				'key'                => $key,
+				'hook'               => $hook,
+				'type'               => $type,
+				'offset'             => $offset,
+				'offset_ms'          => $offset_ms,
+				'gap_from_prev'      => $duration,
+				'gap_ms'             => round( $duration * 1000, 2 ),
+				'previous_hook'      => $previous_hook,
+				'previous_offset_ms' => $previous_offset_ms,
 			);
 
-			$previous_time = $timestamp;
-			$previous_hook = $hook;
+			$previous_time      = $timestamp;
+			$previous_hook      = $key;
+			$previous_offset_ms = $offset_ms;
 		}
 
 		$this->data['timeline'] = $timeline;

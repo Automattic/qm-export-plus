@@ -288,6 +288,40 @@
    Request Lifecycle Panel Styles
    ============================================ */
 
+/* Hook start/end indicators */
+.qmx-hook-start,
+.qmx-hook-end {
+	font-size: 11px;
+	font-weight: normal;
+	margin-left: 4px;
+}
+
+.qmx-hook-start {
+	color: #00a32a;
+}
+
+.qmx-hook-end {
+	color: #d63638;
+}
+
+#query-monitor-main[data-theme="dark"] .qmx-hook-start {
+	color: #68de7c;
+}
+
+#query-monitor-main[data-theme="dark"] .qmx-hook-end {
+	color: #f86368;
+}
+
+@media (prefers-color-scheme: dark) {
+	.qmx-hook-start {
+		color: #68de7c;
+	}
+
+	.qmx-hook-end {
+		color: #f86368;
+	}
+}
+
 /* Expensive timing highlight */
 #qm-request_lifecycle .qm-expensive {
 	color: #996800;
