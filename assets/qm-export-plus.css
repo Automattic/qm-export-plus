@@ -1,0 +1,285 @@
+/**
+ * QM Export Plus styles.
+ *
+ * @package QM_Export_Plus
+ */
+
+/* Export button container - on overview panel */
+.qmx-export-buttons.qmx-export-all {
+	display: flex;
+	gap: 8px;
+	margin-bottom: 15px;
+	padding: 10px 15px;
+	background: #f0f0f1;
+	border-radius: 4px;
+}
+
+#query-monitor-main[data-theme="dark"] .qmx-export-buttons.qmx-export-all {
+	background: #3c3c3c;
+}
+
+/* Export buttons */
+.qmx-export-buttons .qm-button {
+	padding: 6px 12px;
+	font-size: 12px;
+	line-height: 1.4;
+	border-radius: 3px;
+	cursor: pointer;
+	background: #fff;
+	border: 1px solid #8c8f94;
+	color: #2c3338;
+	transition: background-color 0.1s ease;
+}
+
+.qmx-export-buttons .qm-button:hover {
+	background: #f0f0f1;
+}
+
+.qmx-export-buttons .qm-button:active {
+	background: #dcdcde;
+}
+
+/* Dark theme support for buttons */
+#query-monitor-main[data-theme="dark"] .qmx-export-buttons .qm-button {
+	background: #50575e;
+	border-color: #6c7781;
+	color: #f0f0f1;
+}
+
+#query-monitor-main[data-theme="dark"] .qmx-export-buttons .qm-button:hover {
+	background: #606970;
+}
+
+/* ============================================
+   Object Cache Stats Panel Styles
+   ============================================ */
+
+/* Force readable colors for the cache stats panel */
+#qm-object_cache_stats .qm-boxed {
+	color: #1e1e1e;
+}
+
+#qm-object_cache_stats h3 {
+	color: #1e1e1e;
+	font-size: 14px;
+	margin: 15px 0 10px;
+	padding-bottom: 5px;
+	border-bottom: 1px solid #ddd;
+}
+
+#qm-object_cache_stats h3:first-child {
+	margin-top: 0;
+}
+
+#qm-object_cache_stats section {
+	margin-bottom: 20px;
+}
+
+/* Data table for cache stats */
+#qm-object_cache_stats .qm-data-table {
+	width: auto;
+	border-collapse: collapse;
+	margin-bottom: 10px;
+}
+
+#qm-object_cache_stats .qm-data-table th,
+#qm-object_cache_stats .qm-data-table td {
+	padding: 6px 20px 6px 0;
+	text-align: left;
+	vertical-align: top;
+	border: none;
+}
+
+#qm-object_cache_stats .qm-data-table th {
+	font-weight: normal;
+	color: #646970;
+	background: transparent;
+}
+
+#qm-object_cache_stats .qm-data-table td {
+	color: #1e1e1e;
+}
+
+/* Cache stats output from backend */
+#qm-object_cache_stats .qm-cache-stats-output {
+	background: #f6f7f7;
+	border: 1px solid #ddd;
+	padding: 12px 15px;
+	border-radius: 3px;
+	font-family: Consolas, Monaco, monospace;
+	font-size: 12px;
+	overflow-x: auto;
+	color: #1e1e1e;
+}
+
+#qm-object_cache_stats .qm-cache-stats-output p {
+	margin: 0 0 8px;
+	color: #1e1e1e;
+}
+
+#qm-object_cache_stats .qm-cache-stats-output strong {
+	color: #1e1e1e;
+}
+
+#qm-object_cache_stats .qm-cache-stats-output ul {
+	margin: 10px 0;
+	padding-left: 20px;
+}
+
+#qm-object_cache_stats .qm-cache-stats-output li {
+	color: #1e1e1e;
+	margin-bottom: 4px;
+}
+
+/* Info notices */
+#qm-object_cache_stats .qm-info {
+	color: #646970;
+	font-style: italic;
+	margin: 10px 0;
+}
+
+/* Status indicators - ensure good contrast */
+#qm-object_cache_stats .qm-true {
+	color: #00a32a;
+	font-weight: 600;
+}
+
+#qm-object_cache_stats .qm-false {
+	color: #d63638;
+	font-weight: 600;
+}
+
+#qm-object_cache_stats .qm-warn {
+	color: #996800;
+	font-weight: 600;
+}
+
+/* ============================================
+   Dark Theme Overrides for Cache Stats
+   ============================================ */
+
+#query-monitor-main[data-theme="dark"] #qm-object_cache_stats .qm-boxed {
+	color: #f0f0f1;
+}
+
+#query-monitor-main[data-theme="dark"] #qm-object_cache_stats h3 {
+	color: #f0f0f1;
+	border-bottom-color: #4f4f4f;
+}
+
+#query-monitor-main[data-theme="dark"] #qm-object_cache_stats .qm-data-table th {
+	color: #a7aaad;
+}
+
+#query-monitor-main[data-theme="dark"] #qm-object_cache_stats .qm-data-table td {
+	color: #f0f0f1;
+}
+
+#query-monitor-main[data-theme="dark"] #qm-object_cache_stats .qm-cache-stats-output {
+	background: #2c2c2c;
+	border-color: #4f4f4f;
+	color: #f0f0f1;
+}
+
+#query-monitor-main[data-theme="dark"] #qm-object_cache_stats .qm-cache-stats-output p,
+#query-monitor-main[data-theme="dark"] #qm-object_cache_stats .qm-cache-stats-output strong,
+#query-monitor-main[data-theme="dark"] #qm-object_cache_stats .qm-cache-stats-output li {
+	color: #f0f0f1;
+}
+
+#query-monitor-main[data-theme="dark"] #qm-object_cache_stats .qm-info {
+	color: #a7aaad;
+}
+
+#query-monitor-main[data-theme="dark"] #qm-object_cache_stats .qm-true {
+	color: #68de7c;
+}
+
+#query-monitor-main[data-theme="dark"] #qm-object_cache_stats .qm-false {
+	color: #f86368;
+}
+
+#query-monitor-main[data-theme="dark"] #qm-object_cache_stats .qm-warn {
+	color: #f0c930;
+}
+
+/* ============================================
+   Offset column styling
+   ============================================ */
+
+.qm-row-offset {
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+}
+
+/* ============================================
+   Browser Dark Mode Support (prefers-color-scheme)
+   ============================================ */
+
+@media (prefers-color-scheme: dark) {
+	/* Export buttons container */
+	.qmx-export-buttons.qmx-export-all {
+		background: #3c3c3c;
+	}
+
+	/* Export buttons */
+	.qmx-export-buttons .qm-button {
+		background: #50575e;
+		border-color: #6c7781;
+		color: #f0f0f1;
+	}
+
+	.qmx-export-buttons .qm-button:hover {
+		background: #606970;
+	}
+
+	.qmx-export-buttons .qm-button:active {
+		background: #707a83;
+	}
+
+	/* Object Cache Stats panel */
+	#qm-object_cache_stats .qm-boxed {
+		color: #f0f0f1;
+	}
+
+	#qm-object_cache_stats h3 {
+		color: #f0f0f1;
+		border-bottom-color: #4f4f4f;
+	}
+
+	#qm-object_cache_stats .qm-data-table th {
+		color: #a7aaad;
+	}
+
+	#qm-object_cache_stats .qm-data-table td {
+		color: #f0f0f1;
+	}
+
+	#qm-object_cache_stats .qm-cache-stats-output {
+		background: #2c2c2c;
+		border-color: #4f4f4f;
+		color: #f0f0f1;
+	}
+
+	#qm-object_cache_stats .qm-cache-stats-output p,
+	#qm-object_cache_stats .qm-cache-stats-output strong,
+	#qm-object_cache_stats .qm-cache-stats-output li {
+		color: #f0f0f1;
+	}
+
+	#qm-object_cache_stats .qm-info {
+		color: #a7aaad;
+	}
+
+	#qm-object_cache_stats .qm-true {
+		color: #68de7c;
+	}
+
+	#qm-object_cache_stats .qm-false {
+		color: #f86368;
+	}
+
+	#qm-object_cache_stats .qm-warn {
+		color: #f0c930;
+	}
+}
